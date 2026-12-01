@@ -15,8 +15,8 @@ def parse_arguments():
 
 def has_single_top_ec(ec_value):
     """Check that a protein belongs to only one unambiguous top-level EC class."""
-    if pd.isna(ec_value) or str(ec_value).strip()== "":
-        return True
+    if pd.isna(ec_value) or str(ec_value).strip() == "":
+        return False
     ec_list = [e.strip() for e in str(ec_value).split(";") if e.strip()]
     top_classes = {e.split(".")[0] for e in ec_list}
     return len(top_classes) == 1
@@ -26,12 +26,22 @@ def load_and_clean_data(file_paths):
     if len(file_paths)<2:
         raise ValueError("Provide at least two TSV files representing different protein classes.")
 
+    # Map enzyme class names to top-level EC numbers
+    class_to_ec = {
+        "oxidoreductases": "1",
+        "transferases": "2",
+        "hydrolases": "3",
+        "lyases": "4"
+    }
+
     tables = []
     for file_str in file_paths:
         file = Path(file_str)
         if not file.exists():
             raise FileNotFoundError(f"Input file not found: '{file}'")
 
+        if file.stem not in class_to_ec:
+            raise ValueError(f"Unknown enzyme class: '{file.stem}'")
         try:
             df = pd.read_csv(file, sep="\t")
         except pd.errors.EmptyDataError:
@@ -40,28 +50,45 @@ def load_and_clean_data(file_paths):
         if "Sequence" not in df.columns:
             raise ValueError(f"File '{file.name}' is missing the required 'Sequence' column.")
 
+        if "EC number" not in df.columns:
+            raise ValueError(f"File '{file.name}' is missing the required 'EC number' column.")
+
         if "Entry" not in df.columns:
             df["Entry"] = [f"{file.stem}_{i}" for i in range(len(df))]
+
+        # Keep only proteins belonging to the expected EC class
+        expected_ec = class_to_ec[file.stem]
+
+        df = df[df["EC number"].apply(has_single_top_ec)]
+        df = df[
+            df["EC number"].astype(str).str.strip().str.split(".").str[0] == expected_ec
+            ]
 
         df["target_class"] = file.stem
         tables.append(df)
 
     combined_df = pd.concat(tables, ignore_index=True)
 
-# Remove missing and duplicates sequences
+    # Remove missing and duplicates sequences
+    combined_df = combined_df.dropna(subset=["Sequence"])
     combined_df["Sequence"] = combined_df["Sequence"].astype(str).str.upper().str.strip()
     combined_df = combined_df.drop_duplicates(subset=["Sequence"])
+    combined_df = combined_df.drop_duplicates(subset=["Entry"])
 
-# Remove ambiguous multi_class EC proteins
-    if "EC number" in combined_df.columns:
-        combined_df = combined_df[combined_df["EC number"].apply(has_single_top_ec)]
 
-# Keep only sequences composed of the 20 standard amino acids
-        valid_letters = set("ACDEFGHIKLMNPQRSTVWY")
-        combined_df = combined_df[
-        combined_df["Sequence"].apply(lambda seq: len(seq) > 0 and set(seq).issubset(valid_letters))
-]
-        return combined_df
+    # Keep only sequences composed of the 20 standard amino acids
+    valid_letters = set("ACDEFGHIKLMNPQRSTVWY")
+    combined_df = combined_df[
+        combined_df["Sequence"].apply(
+            lambda seq: len(seq) > 0 and set(seq).issubset(valid_letters)
+        )
+    ]
+
+    # Ensure at least two enzyme classes remain after cleaning
+    if combined_df["target_class"].nunique() < 2:
+        raise ValueError("At least two enzyme classes must remain after cleaning.")
+
+    return combined_df
 
 def save_data(df, output_path):
     """Save the cleaned DataFrame to a UTF-8 tab-separated file."""
