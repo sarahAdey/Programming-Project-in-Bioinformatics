@@ -13,3 +13,7 @@ __pycache__/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Temporary testing results
+results/test_n_trees/
+results/test_train_fraction/
