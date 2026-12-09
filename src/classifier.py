@@ -1,0 +1,226 @@
+import argparse
+import sys
+from pathlib import Path
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import (
+accuracy_score,
+classification_report,
+confusion_matrix
+)
+
+def parse_arguments():
+    """Parse command-line arguments for protein classification."""
+    parser = argparse.ArgumentParser(
+        description="Classify protein using machine learning"
+    )
+
+    parser.add_argument(
+        "--input_file",
+        type=str,
+        required=True,
+        help="Path to the cleaned protein TSV file",
+    )
+
+    parser.add_argument(
+        "--output_dir",
+        type=str,
+        default="results",
+        help="Directory to store the classification results",
+    )
+
+    parser.add_argument(
+        "--train_fraction",
+        type=float,
+        default=0.8,
+        help="Fraction of data used for training"
+    )
+
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+        help="Random seed for reproducibility"
+    )
+
+    parser.add_argument(
+        "--n_trees",
+        type=int,
+        default=100,
+        help="Number of trees in the Random forest"
+    )
+
+    return parser.parse_args()
+
+def load_data(input_file):
+    """Load and validate the cleaned protein dataset."""
+    file = Path(input_file)
+    if not file.exists():
+        raise FileNotFoundError(f"Input file not found: '{file}'")
+
+    df = pd.read_csv(file, sep="\t")
+
+    required_columns = {"Sequence", "target_class"}
+
+    if not required_columns.issubset(df.columns):
+        raise ValueError("Dataset must contain Sequence and target_class columns.")
+
+    if df.empty:
+        raise ValueError("The dataset is empty.")
+
+    if df[["Sequence", "target_class"]].isnull().any().any():
+        raise ValueError("Dataset contains missing sequences or class labels.")
+
+    if df["target_class"].nunique() < 2:
+        raise ValueError("At least two protein classes are required.")
+
+    return df
+
+def extract_features(sequence):
+    """Calculates protein length and amino acid frequencies."""
+    amino_acids = "ACDEFGHIKLMNPQRSTVWY"
+
+    length = len(sequence)
+
+    features = {"length": length}
+
+    for aa in amino_acids:
+        features[aa] = sequence.count(aa) / length
+
+    return features
+
+def build_features_matrix(df):
+    """Create the feature matrix and target labels."""
+    feature_list = []
+
+    for sequence in df["Sequence"]:
+        feature_list.append(extract_features(sequence))
+
+    x = pd.DataFrame(feature_list)
+    y = df["target_class"]
+
+    return x, y
+
+def split_data(x, y, train_fraction, seed):
+    """Split data into train and test set."""
+
+    if not  0 < train_fraction < 1:
+        raise ValueError("train_fraction must be between 0 and 1")
+    return train_test_split(x,
+        y,
+        train_size=train_fraction,
+        random_state=seed,
+        stratify=y,
+    )
+def train_model(x_train, y_train, n_trees, seed):
+    """Train a Random Forest classifier"""
+
+    if n_trees < 1:
+        raise ValueError("Number of trees must be at least 1")
+
+    model = RandomForestClassifier(
+        n_estimators=n_trees,
+        random_state=seed
+    )
+
+    model.fit(x_train, y_train)
+
+    return model
+
+def evaluate_model(model, x_test, y_test):
+    """Make predictions and evaluate model performance"""
+
+    y_pred = model.predict(x_test)
+
+    accuracy = accuracy_score(y_test, y_pred)
+
+    report = classification_report(y_test, y_pred)
+
+    matrix = confusion_matrix(y_test, y_pred)
+
+    return y_pred, accuracy, report, matrix
+
+def save_summary(output_dir, accuracy, report, matrix):
+    """Save model evaluation results to a text file"""
+
+    out_dir = Path(output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    with open(out_dir / "summary.txt", "w", encoding="utf-8") as f:
+        f.write(f"Accuracy: {accuracy:.4f}\n\n")
+        f.write("Classification report: \n")
+        f.write(report)
+        f.write("\nConfusion matrix: \n")
+        f.write(str(matrix))
+
+def save_predictions(output_dir, y_test, y_pred):
+    """Save actual and predicted protein classes"""
+
+    out_dir = Path(output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    predictions = pd.DataFrame({
+        "actual_class": y_test,
+        "predicted_class": y_pred
+    })
+
+    predictions.to_csv(out_dir / "predictions.tsv",
+                       sep="\t",
+                       index=False,
+                       encoding="utf-8"
+    )
+
+def save_feature_importance(output_dir, model, x):
+    """Save feature importance scores from the trained model"""
+
+    out_dir = Path(output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    importance = pd.DataFrame({
+        "feature": x.columns,
+        "importance": model.feature_importances_
+    })
+
+    importance = importance.sort_values(
+        by="importance", ascending=False)
+
+    importance.to_csv(out_dir / "feature_importance.tsv",
+                      sep="\t",
+                      index=False,
+                      encoding="utf-8")
+
+def main():
+    """Run the complete protein classification pipeline"""
+    try:
+        args = parse_arguments()
+
+        df = load_data(args.input_file)
+
+        x, y = build_features_matrix(df)
+
+        x_train, x_test, y_train, y_test = split_data(
+            x, y, args.train_fraction, args.seed)
+
+        model = train_model(
+            x_train, y_train, args.n_trees, args.seed)
+
+        y_pred, accuracy, report, matrix= evaluate_model(
+            model, x_test, y_test)
+
+        save_summary(args.output_dir, accuracy, report, matrix)
+
+        save_predictions(args.output_dir, y_test, y_pred)
+
+        save_feature_importance(args.output_dir, model, x)
+
+        print(f"Accuracy: {accuracy:.4f}")
+        print(f"Results saved to '{args.output_dir}'.")
+
+    except Exception as error:
+        print(f"Error: {error}", file=sys.stderr)
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
