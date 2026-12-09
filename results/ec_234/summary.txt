@@ -1,0 +1,17 @@
+Accuracy: 0.5844
+
+Classification report: 
+              precision    recall  f1-score   support
+
+  hydrolases       0.50      0.50      0.50        56
+      lyases       0.64      0.60      0.62        42
+transferases       0.63      0.66      0.64        56
+
+    accuracy                           0.58       154
+   macro avg       0.59      0.59      0.59       154
+weighted avg       0.58      0.58      0.58       154
+
+Confusion matrix: 
+[[28 10 18]
+ [13 25  4]
+ [15  4 37]]

@@ -1,0 +1,17 @@
+Accuracy: 0.5939
+
+Classification report: 
+                 precision    recall  f1-score   support
+
+     hydrolases       0.53      0.55      0.54        56
+oxidoreductases       0.64      0.70      0.67        53
+   transferases       0.61      0.54      0.57        56
+
+       accuracy                           0.59       165
+      macro avg       0.59      0.60      0.59       165
+   weighted avg       0.59      0.59      0.59       165
+
+Confusion matrix: 
+[[31 12 13]
+ [10 37  6]
+ [17  9 30]]
