@@ -243,11 +243,15 @@ in the [Testing Report](docs/Testing_Report.docx).
 
 1- The model only considers protein length and
   amino acid composition.
+
 2- Amino acid order, functional motifs and
   three-dimensional protein structure are not considered.
+
 3- Highly similar protein sequences may occur in
   both the training and testing datasets.
+
 4- Only a limited number of proteins and enzyme
   classes were investigated.
+
 5- Model performance was evaluated using a single
   train-test split for each main dataset.
