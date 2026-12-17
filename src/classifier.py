@@ -142,11 +142,14 @@ def evaluate_model(model, x_test, y_test):
 
     return y_pred, accuracy, report, matrix
 
-def save_summary(output_dir, accuracy, report, matrix, n_train, n_test):
-    """Save model evaluation results to a text file"""
-
+def prepare_output_dir(output_dir):
+    """Create the output directory if it does not exist"""
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    return out_dir
+
+def save_summary(out_dir, accuracy, report, matrix, n_train, n_test):
+    """Save model evaluation results to a text file"""
 
     with open(out_dir / "summary.txt", "w", encoding="utf-8") as f:
         f.write(f"Training proteins: {n_train}\n")
@@ -157,11 +160,8 @@ def save_summary(output_dir, accuracy, report, matrix, n_train, n_test):
         f.write("\nConfusion matrix:\n")
         f.write(str(matrix))
 
-def save_predictions(output_dir, y_test, y_pred, df):
+def save_predictions(out_dir, y_test, y_pred, df):
     """Save actual and predicted protein classes"""
-
-    out_dir = Path(output_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
 
     predictions = pd.DataFrame({
         "Entry": df.loc[y_test.index, "Entry"],
@@ -175,11 +175,8 @@ def save_predictions(output_dir, y_test, y_pred, df):
                        encoding="utf-8"
     )
 
-def save_feature_importance(output_dir, model, x):
+def save_feature_importance(out_dir, model, x):
     """Save feature importance scores from the trained model"""
-
-    out_dir = Path(output_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
 
     importance = pd.DataFrame({
         "feature": x.columns,
@@ -212,16 +209,18 @@ def main():
         y_pred, accuracy, report, matrix= evaluate_model(
             model, x_test, y_test)
 
-        save_summary(args.output_dir, accuracy, report, matrix,
+        out_dir = prepare_output_dir(args.output_dir)
+
+        save_summary(out_dir, accuracy, report, matrix,
                      len(x_train), len(x_test)
                      )
 
-        save_predictions(args.output_dir, y_test, y_pred, df)
+        save_predictions(out_dir, y_test, y_pred, df)
 
-        save_feature_importance(args.output_dir, model, x)
+        save_feature_importance(out_dir, model, x)
 
         print(f"Accuracy: {accuracy:.4f}")
-        print(f"Results saved to '{args.output_dir}'.")
+        print(f"Results saved to '{out_dir}'.")
 
     except Exception as error:
         print(f"Error: {error}", file=sys.stderr)
