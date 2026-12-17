@@ -22,7 +22,15 @@ def has_single_top_ec(ec_value):
     return len(top_classes) == 1
 
 def load_and_clean_data(file_paths):
-    """Load raw TSV files, assign class labels and remove duplicates, multi-EC and invalid sequences."""
+    """Load, merge and clean raw protein datasets
+
+    Args:
+        file_paths: List of paths to the raw TSV files
+
+    Returns:
+        A DataFrame containing cleaned protein sequences
+        and their assigned enzyme class labels
+    """
     if len(file_paths)<2:
         raise ValueError("Provide at least two TSV files representing different protein classes.")
 

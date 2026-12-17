@@ -14,6 +14,20 @@ Can protein length and amino acid composition be used to distinguish between dif
 
 The program was developed and tested using Python 3.14.7.
 
+Clone the GitHub repository:
+
+```bash
+git clone https://github.com/sarahAdey/Programming-Project-in-Bioinformatics.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Programming-Project-in-Bioinformatics
+```
+
+All commands should be run from the project directory.
+
 The following external Python packages are required:
 
 - pandas: for loading and processing protein data.
@@ -54,6 +68,19 @@ protein identifiers automatically.
 
 The target_class column is generated during data
 preparation based on the input filename.
+
+The program recognizes the following input filenames:
+
+| Filename | Enzyme class | EC number |
+|---|---|---|
+| oxidoreductases.tsv | Oxidoreductases | 1 |
+| transferases.tsv | Transferases | 2 |
+| hydrolases.tsv | Hydrolases | 3 |
+| lyases.tsv | Lyases | 4 |
+
+At least two input files representing different enzyme
+classes must be provided. Unrecognized filenames
+will produce an error message.
 
 ### Cleaned input data (classifier.py)
 
@@ -205,7 +232,12 @@ datasets, different command-line parameters,
 invalid input values, missing input files and
 internal output errors.
 
-All planned manual classifier tests passed.
+All seven unit tests, five manual data preparation
+tests and ten manual classifier tests passed.
+
+Detailed test descriptions, expected outcomes,
+actual outcomes and test results are documented
+in the [Testing Report](docs/Testing_Report.docx).
 
 ## Limitations
 

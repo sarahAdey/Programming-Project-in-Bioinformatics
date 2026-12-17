@@ -79,7 +79,15 @@ def load_data(input_file):
     return df
 
 def extract_features(sequence):
-    """Calculates protein length and amino acid frequencies."""
+    """Calculate protein length and amino acid frequencies.
+
+    Args:
+        sequence: Protein amino acid sequence.
+
+    Returns:
+        A dictionary containing protein length and
+        the frequencies of the 20 standard amino acids
+    """
     amino_acids = "ACDEFGHIKLMNPQRSTVWY"
 
     length = len(sequence)
@@ -92,7 +100,17 @@ def extract_features(sequence):
     return features
 
 def build_features_matrix(df):
-    """Create the feature matrix and target labels."""
+    """Create the feature matrix and target labels
+
+    Args:
+        df: DataFrame containing cleaned protein sequences
+            and their enzyme class labels
+
+    Returns:
+        x: DataFrame containing the 21 numerical features
+           for each protein.
+        y: Series containing the enzyme class labels
+    """
     feature_list = []
 
     for sequence in df["Sequence"]:
@@ -104,7 +122,18 @@ def build_features_matrix(df):
     return x, y
 
 def split_data(x, y, train_fraction, seed):
-    """Split data into train and test set."""
+    """Split the dataset into training and testing sets
+
+    Args:
+        x: DataFrame containing protein features.
+        y: Series containing enzyme class labels.
+        train_fraction: Fraction of data used for training.
+        seed: Random seed for reproducibility
+
+    Returns:
+        Training and testing features and their
+        corresponding enzyme class labels
+    """
 
     if not  0 < train_fraction < 1:
         raise ValueError("train_fraction must be between 0 and 1")
@@ -115,7 +144,17 @@ def split_data(x, y, train_fraction, seed):
         stratify=y,
     )
 def train_model(x_train, y_train, n_trees, seed):
-    """Train a Random Forest classifier"""
+    """Train a Random Forest classifier
+
+    Args:
+        x_train: DataFrame containing training protein features.
+        y_train: Series containing training enzyme class labels.
+        n_trees: Number of decision trees in the Random Forest.
+        seed: Random seed for reproducibility
+
+    Returns:
+        The trained Random Forest classifier
+    """
 
     if n_trees < 1:
         raise ValueError("Number of trees must be at least 1")
@@ -130,7 +169,17 @@ def train_model(x_train, y_train, n_trees, seed):
     return model
 
 def evaluate_model(model, x_test, y_test):
-    """Make predictions and evaluate model performance"""
+    """Make predictions and evaluate model performance
+
+    Args:
+        model: Trained Random Forest classifier.
+        x_test: DataFrame containing testing protein features.
+        y_test: Series containing actual enzyme class labels.
+
+    Returns:
+        Predicted enzyme classes, classification accuracy,
+        classification report and confusion matrix
+    """
 
     y_pred = model.predict(x_test)
 
