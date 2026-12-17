@@ -17,3 +17,6 @@ Thumbs.db
 # Temporary testing results
 results/test_n_trees/
 results/test_train_fraction/
+
+# Automatically generated default dataset
+data/clean_protein.tsv
