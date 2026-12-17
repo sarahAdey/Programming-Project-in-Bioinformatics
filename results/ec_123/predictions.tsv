@@ -1,166 +1,166 @@
-actual_class	predicted_class
-oxidoreductases	transferases
-transferases	hydrolases
-hydrolases	oxidoreductases
-transferases	oxidoreductases
-oxidoreductases	oxidoreductases
-transferases	hydrolases
-transferases	oxidoreductases
-hydrolases	oxidoreductases
-transferases	hydrolases
-oxidoreductases	oxidoreductases
-transferases	transferases
-hydrolases	oxidoreductases
-hydrolases	oxidoreductases
-hydrolases	hydrolases
-hydrolases	hydrolases
-transferases	transferases
-transferases	transferases
-oxidoreductases	oxidoreductases
-oxidoreductases	oxidoreductases
-transferases	oxidoreductases
-oxidoreductases	oxidoreductases
-transferases	hydrolases
-hydrolases	hydrolases
-hydrolases	hydrolases
-oxidoreductases	oxidoreductases
-transferases	transferases
-hydrolases	transferases
-transferases	hydrolases
-transferases	transferases
-oxidoreductases	hydrolases
-hydrolases	hydrolases
-oxidoreductases	oxidoreductases
-oxidoreductases	oxidoreductases
-oxidoreductases	oxidoreductases
-hydrolases	hydrolases
-hydrolases	hydrolases
-transferases	oxidoreductases
-hydrolases	hydrolases
-hydrolases	hydrolases
-transferases	transferases
-hydrolases	oxidoreductases
-transferases	transferases
-hydrolases	transferases
-hydrolases	transferases
-transferases	oxidoreductases
-hydrolases	oxidoreductases
-oxidoreductases	hydrolases
-hydrolases	hydrolases
-oxidoreductases	oxidoreductases
-hydrolases	transferases
-hydrolases	transferases
-oxidoreductases	oxidoreductases
-transferases	hydrolases
-transferases	transferases
-hydrolases	oxidoreductases
-transferases	transferases
-hydrolases	oxidoreductases
-oxidoreductases	oxidoreductases
-oxidoreductases	transferases
-oxidoreductases	oxidoreductases
-oxidoreductases	oxidoreductases
-hydrolases	hydrolases
-hydrolases	hydrolases
-hydrolases	transferases
-transferases	transferases
-hydrolases	hydrolases
-transferases	hydrolases
-transferases	transferases
-oxidoreductases	oxidoreductases
-transferases	hydrolases
-oxidoreductases	oxidoreductases
-transferases	hydrolases
-hydrolases	hydrolases
-transferases	transferases
-oxidoreductases	oxidoreductases
-hydrolases	hydrolases
-transferases	hydrolases
-oxidoreductases	oxidoreductases
-oxidoreductases	oxidoreductases
-transferases	transferases
-oxidoreductases	transferases
-hydrolases	hydrolases
-hydrolases	transferases
-oxidoreductases	hydrolases
-transferases	transferases
-hydrolases	hydrolases
-oxidoreductases	hydrolases
-transferases	transferases
-transferases	transferases
-transferases	oxidoreductases
-transferases	transferases
-transferases	oxidoreductases
-hydrolases	transferases
-oxidoreductases	hydrolases
-oxidoreductases	oxidoreductases
-hydrolases	hydrolases
-oxidoreductases	hydrolases
-hydrolases	hydrolases
-oxidoreductases	oxidoreductases
-transferases	transferases
-hydrolases	hydrolases
-oxidoreductases	oxidoreductases
-oxidoreductases	oxidoreductases
-hydrolases	hydrolases
-oxidoreductases	hydrolases
-transferases	transferases
-oxidoreductases	oxidoreductases
-oxidoreductases	oxidoreductases
-hydrolases	hydrolases
-oxidoreductases	oxidoreductases
-oxidoreductases	hydrolases
-oxidoreductases	hydrolases
-transferases	transferases
-hydrolases	hydrolases
-oxidoreductases	oxidoreductases
-transferases	transferases
-hydrolases	transferases
-transferases	oxidoreductases
-transferases	hydrolases
-hydrolases	transferases
-transferases	transferases
-oxidoreductases	oxidoreductases
-hydrolases	hydrolases
-hydrolases	oxidoreductases
-oxidoreductases	oxidoreductases
-transferases	transferases
-transferases	oxidoreductases
-transferases	hydrolases
-transferases	hydrolases
-hydrolases	transferases
-oxidoreductases	transferases
-hydrolases	oxidoreductases
-hydrolases	oxidoreductases
-transferases	hydrolases
-transferases	transferases
-hydrolases	transferases
-hydrolases	hydrolases
-transferases	hydrolases
-hydrolases	hydrolases
-oxidoreductases	oxidoreductases
-oxidoreductases	hydrolases
-oxidoreductases	oxidoreductases
-transferases	transferases
-transferases	hydrolases
-hydrolases	hydrolases
-transferases	transferases
-oxidoreductases	transferases
-transferases	transferases
-oxidoreductases	oxidoreductases
-oxidoreductases	oxidoreductases
-hydrolases	hydrolases
-hydrolases	transferases
-transferases	transferases
-oxidoreductases	oxidoreductases
-oxidoreductases	oxidoreductases
-hydrolases	hydrolases
-transferases	transferases
-hydrolases	hydrolases
-oxidoreductases	transferases
-hydrolases	oxidoreductases
-transferases	transferases
-oxidoreductases	oxidoreductases
-hydrolases	hydrolases
-transferases	hydrolases
-oxidoreductases	oxidoreductases
+Entry	actual_class	predicted_class
+P58005	oxidoreductases	transferases
+O43548	transferases	hydrolases
+Q9Y4W6	hydrolases	oxidoreductases
+Q08345	transferases	oxidoreductases
+P27338	oxidoreductases	oxidoreductases
+O75191	transferases	hydrolases
+Q6UW63	transferases	oxidoreductases
+P36776	hydrolases	oxidoreductases
+Q96F10	transferases	hydrolases
+P29803	oxidoreductases	oxidoreductases
+P37023	transferases	transferases
+P27695	hydrolases	oxidoreductases
+Q17R31	hydrolases	oxidoreductases
+P17405	hydrolases	hydrolases
+P33991	hydrolases	hydrolases
+Q96MV8	transferases	transferases
+P50416	transferases	transferases
+A0A087X1C5	oxidoreductases	oxidoreductases
+Q96HY7	oxidoreductases	oxidoreductases
+P16455	transferases	oxidoreductases
+Q16850	oxidoreductases	oxidoreductases
+Q53GL7	transferases	hydrolases
+O14939	hydrolases	hydrolases
+Q8WTR2	hydrolases	hydrolases
+P14920	oxidoreductases	oxidoreductases
+O75752	transferases	transferases
+Q9Y2M0	hydrolases	transferases
+Q86UY6	transferases	hydrolases
+O95260	transferases	transferases
+O75828	oxidoreductases	hydrolases
+Q5VXI9	hydrolases	hydrolases
+Q93099	oxidoreductases	oxidoreductases
+Q13268	oxidoreductases	oxidoreductases
+O43488	oxidoreductases	oxidoreductases
+Q13822	hydrolases	hydrolases
+O60729	hydrolases	hydrolases
+P22307	transferases	oxidoreductases
+Q5VWZ2	hydrolases	hydrolases
+Q9H0P0	hydrolases	hydrolases
+P51956	transferases	transferases
+P22303	hydrolases	oxidoreductases
+O15111	transferases	transferases
+Q0WX57	hydrolases	transferases
+Q96PZ2	hydrolases	transferases
+P0DTE4	transferases	oxidoreductases
+O00757	hydrolases	oxidoreductases
+O00469	oxidoreductases	hydrolases
+P60763	hydrolases	hydrolases
+Q8NFT2	oxidoreductases	oxidoreductases
+Q9Y216	hydrolases	transferases
+P14735	hydrolases	transferases
+Q13363	oxidoreductases	oxidoreductases
+Q8N2H9	transferases	hydrolases
+Q9NW38	transferases	transferases
+Q7L8S5	hydrolases	oxidoreductases
+O95835	transferases	transferases
+Q9BQ69	hydrolases	oxidoreductases
+P15428	oxidoreductases	oxidoreductases
+P29375	oxidoreductases	transferases
+P31040	oxidoreductases	oxidoreductases
+P11310	oxidoreductases	oxidoreductases
+O14595	hydrolases	hydrolases
+Q9UHW5	hydrolases	hydrolases
+P15374	hydrolases	transferases
+Q92187	transferases	transferases
+Q8TD26	hydrolases	hydrolases
+Q99447	transferases	hydrolases
+Q6IN84	transferases	transferases
+Q6ZWL3	oxidoreductases	oxidoreductases
+P68036	transferases	hydrolases
+Q3SY69	oxidoreductases	oxidoreductases
+P10620	transferases	hydrolases
+Q86WA6	hydrolases	hydrolases
+Q8NA82	transferases	transferases
+Q08477	oxidoreductases	oxidoreductases
+Q99578	hydrolases	hydrolases
+Q9NR09	transferases	hydrolases
+P18054	oxidoreductases	oxidoreductases
+Q6NS38	oxidoreductases	oxidoreductases
+Q8IXK2	transferases	transferases
+P23921	oxidoreductases	transferases
+Q9UMQ6	hydrolases	hydrolases
+Q9H6B9	hydrolases	transferases
+P32119	oxidoreductases	hydrolases
+P41240	transferases	transferases
+Q9Y2C4	hydrolases	hydrolases
+Q02928	oxidoreductases	hydrolases
+Q9C019	transferases	transferases
+P19224	transferases	transferases
+Q8N159	transferases	oxidoreductases
+Q14669	transferases	transferases
+P27144	transferases	oxidoreductases
+Q8IY37	hydrolases	transferases
+P17516	oxidoreductases	hydrolases
+Q9H2A2	oxidoreductases	oxidoreductases
+Q9Y496	hydrolases	hydrolases
+P40925	oxidoreductases	hydrolases
+Q9UQ49	hydrolases	hydrolases
+P08319	oxidoreductases	oxidoreductases
+Q00537	transferases	transferases
+O43464	hydrolases	hydrolases
+Q8NBQ5	oxidoreductases	oxidoreductases
+Q92506	oxidoreductases	oxidoreductases
+Q04756	hydrolases	hydrolases
+O15054	oxidoreductases	hydrolases
+Q96LD4	transferases	transferases
+Q86WU2	oxidoreductases	oxidoreductases
+P23378	oxidoreductases	oxidoreductases
+Q8NHH9	hydrolases	hydrolases
+Q08257	oxidoreductases	oxidoreductases
+Q13630	oxidoreductases	hydrolases
+P55789	oxidoreductases	hydrolases
+Q5SQI0	transferases	transferases
+O60235	hydrolases	hydrolases
+Q96RQ9	oxidoreductases	oxidoreductases
+Q5VTY9	transferases	transferases
+Q9NRR4	hydrolases	transferases
+Q8TCS8	transferases	oxidoreductases
+Q8ND25	transferases	hydrolases
+Q68D06	hydrolases	transferases
+O95361	transferases	transferases
+P00325	oxidoreductases	oxidoreductases
+O15327	hydrolases	hydrolases
+P21589	hydrolases	oxidoreductases
+P05093	oxidoreductases	oxidoreductases
+Q969X2	transferases	transferases
+P51817	transferases	oxidoreductases
+Q8N6D2	transferases	hydrolases
+Q96P11	transferases	hydrolases
+A6NNY8	hydrolases	transferases
+Q96JD6	oxidoreductases	transferases
+O43323	hydrolases	oxidoreductases
+P57735	hydrolases	oxidoreductases
+Q9NWF9	transferases	hydrolases
+Q96JF0	transferases	transferases
+Q5VTE6	hydrolases	transferases
+P16870	hydrolases	hydrolases
+Q9NUE0	transferases	hydrolases
+P61106	hydrolases	hydrolases
+O14756	oxidoreductases	oxidoreductases
+Q08397	oxidoreductases	hydrolases
+P00326	oxidoreductases	oxidoreductases
+Q9H0K1	transferases	transferases
+O95544	transferases	hydrolases
+Q08623	hydrolases	hydrolases
+Q6UWE0	transferases	transferases
+Q6BCY4	oxidoreductases	transferases
+Q9NQC1	transferases	transferases
+O43272	oxidoreductases	oxidoreductases
+Q8WWV3	oxidoreductases	oxidoreductases
+P51531	hydrolases	hydrolases
+Q96TA2	hydrolases	transferases
+Q8N4A0	transferases	transferases
+Q92626	oxidoreductases	oxidoreductases
+P07327	oxidoreductases	oxidoreductases
+P58397	hydrolases	hydrolases
+Q8NEK8	transferases	transferases
+Q01064	hydrolases	hydrolases
+P04839	oxidoreductases	transferases
+O60882	hydrolases	oxidoreductases
+Q13489	transferases	transferases
+P09417	oxidoreductases	oxidoreductases
+Q9UKJ8	hydrolases	hydrolases
+O00762	transferases	hydrolases
+P08684	oxidoreductases	oxidoreductases

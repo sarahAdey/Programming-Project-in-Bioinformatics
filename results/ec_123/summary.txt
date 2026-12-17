@@ -1,6 +1,9 @@
+Training proteins: 659
+Testing proteins: 165
+
 Accuracy: 0.5939
 
-Classification report: 
+Classification report:
                  precision    recall  f1-score   support
 
      hydrolases       0.53      0.55      0.54        56
@@ -11,7 +14,7 @@ oxidoreductases       0.64      0.70      0.67        53
       macro avg       0.59      0.60      0.59       165
    weighted avg       0.59      0.59      0.59       165
 
-Confusion matrix: 
+Confusion matrix:
 [[31 12 13]
  [10 37  6]
  [17  9 30]]

@@ -1,155 +1,155 @@
-actual_class	predicted_class
-hydrolases	lyases
-hydrolases	hydrolases
-transferases	transferases
-transferases	hydrolases
-hydrolases	transferases
-transferases	lyases
-hydrolases	lyases
-lyases	lyases
-transferases	transferases
-lyases	hydrolases
-lyases	lyases
-hydrolases	hydrolases
-hydrolases	transferases
-transferases	transferases
-lyases	lyases
-transferases	transferases
-hydrolases	lyases
-lyases	lyases
-transferases	transferases
-hydrolases	lyases
-hydrolases	hydrolases
-hydrolases	lyases
-lyases	lyases
-transferases	transferases
-lyases	lyases
-hydrolases	hydrolases
-hydrolases	hydrolases
-hydrolases	transferases
-lyases	lyases
-hydrolases	transferases
-transferases	transferases
-hydrolases	transferases
-lyases	hydrolases
-transferases	hydrolases
-hydrolases	hydrolases
-transferases	hydrolases
-transferases	transferases
-hydrolases	hydrolases
-transferases	transferases
-lyases	hydrolases
-hydrolases	transferases
-transferases	transferases
-hydrolases	hydrolases
-transferases	transferases
-transferases	transferases
-transferases	transferases
-lyases	hydrolases
-hydrolases	lyases
-lyases	lyases
-lyases	lyases
-hydrolases	hydrolases
-transferases	hydrolases
-lyases	lyases
-transferases	hydrolases
-transferases	transferases
-transferases	transferases
-hydrolases	hydrolases
-lyases	lyases
-lyases	lyases
-transferases	hydrolases
-transferases	transferases
-transferases	transferases
-hydrolases	hydrolases
-lyases	lyases
-lyases	lyases
-hydrolases	transferases
-lyases	lyases
-transferases	transferases
-transferases	transferases
-hydrolases	hydrolases
-lyases	hydrolases
-lyases	lyases
-lyases	hydrolases
-transferases	hydrolases
-hydrolases	hydrolases
-hydrolases	hydrolases
-lyases	lyases
-transferases	lyases
-transferases	transferases
-transferases	hydrolases
-lyases	lyases
-hydrolases	hydrolases
-hydrolases	transferases
-transferases	transferases
-transferases	transferases
-lyases	hydrolases
-hydrolases	transferases
-transferases	transferases
-hydrolases	hydrolases
-transferases	transferases
-hydrolases	transferases
-transferases	lyases
-transferases	hydrolases
-transferases	hydrolases
-hydrolases	transferases
-hydrolases	lyases
-transferases	transferases
-transferases	transferases
-hydrolases	lyases
-lyases	transferases
-hydrolases	transferases
-hydrolases	transferases
-hydrolases	hydrolases
-hydrolases	hydrolases
-lyases	hydrolases
-hydrolases	lyases
-lyases	lyases
-transferases	hydrolases
-hydrolases	hydrolases
-hydrolases	transferases
-transferases	hydrolases
-hydrolases	transferases
-transferases	hydrolases
-transferases	transferases
-transferases	transferases
-hydrolases	hydrolases
-transferases	transferases
-hydrolases	hydrolases
-transferases	transferases
-lyases	lyases
-lyases	hydrolases
-lyases	lyases
-lyases	transferases
-lyases	hydrolases
-transferases	transferases
-transferases	hydrolases
-lyases	lyases
-hydrolases	transferases
-transferases	transferases
-hydrolases	hydrolases
-transferases	lyases
-lyases	lyases
-hydrolases	hydrolases
-lyases	hydrolases
-transferases	transferases
-hydrolases	hydrolases
-hydrolases	hydrolases
-hydrolases	transferases
-hydrolases	lyases
-hydrolases	hydrolases
-transferases	transferases
-lyases	transferases
-transferases	hydrolases
-transferases	transferases
-lyases	transferases
-hydrolases	transferases
-transferases	transferases
-lyases	hydrolases
-transferases	transferases
-hydrolases	hydrolases
-lyases	lyases
-lyases	hydrolases
-lyases	lyases
-hydrolases	hydrolases
+Entry	actual_class	predicted_class
+P21589	hydrolases	lyases
+Q99578	hydrolases	hydrolases
+Q92830	transferases	transferases
+Q3SY77	transferases	hydrolases
+Q0WX57	hydrolases	transferases
+P00505	transferases	lyases
+Q5VWZ2	hydrolases	lyases
+P0AFI0	lyases	lyases
+Q8IYR2	transferases	transferases
+Q04760	lyases	hydrolases
+Q03343	lyases	lyases
+O60729	hydrolases	hydrolases
+P14735	hydrolases	transferases
+Q9BYJ4	transferases	transferases
+P16453	lyases	lyases
+Q9C019	transferases	transferases
+Q9BQ69	hydrolases	lyases
+P0A790	lyases	lyases
+O60307	transferases	transferases
+Q96TA2	hydrolases	lyases
+Q13822	hydrolases	hydrolases
+Q9Y2C4	hydrolases	lyases
+Q9LZI2	lyases	lyases
+Q9NUQ2	transferases	transferases
+P51840	lyases	lyases
+Q9UHW5	hydrolases	hydrolases
+P27695	hydrolases	hydrolases
+P17405	hydrolases	transferases
+P17784	lyases	lyases
+A6NNY8	hydrolases	transferases
+Q7Z419	transferases	transferases
+Q9Y216	hydrolases	transferases
+P23280	lyases	hydrolases
+P49619	transferases	hydrolases
+P33991	hydrolases	hydrolases
+Q9H8H3	transferases	hydrolases
+Q9C0A6	transferases	transferases
+P58397	hydrolases	hydrolases
+Q9H7Z6	transferases	transferases
+O95822	lyases	hydrolases
+P16870	hydrolases	transferases
+O95260	transferases	transferases
+Q08623	hydrolases	hydrolases
+P52789	transferases	transferases
+Q6XUX3	transferases	transferases
+Q86W50	transferases	transferases
+Q9BSV6	lyases	hydrolases
+O43323	hydrolases	lyases
+Q86XE5	lyases	lyases
+P06132	lyases	lyases
+Q9Y4W6	hydrolases	hydrolases
+Q8WVZ7	transferases	hydrolases
+N1NVB7	lyases	lyases
+Q96F10	transferases	hydrolases
+P48730	transferases	transferases
+P16591	transferases	transferases
+O15327	hydrolases	hydrolases
+P38060	lyases	lyases
+Q9D6N1	lyases	lyases
+Q9BWF2	transferases	hydrolases
+Q7Z6J0	transferases	transferases
+Q8IXK2	transferases	transferases
+Q17R31	hydrolases	hydrolases
+Q42565	lyases	lyases
+P04075	lyases	lyases
+Q5VTE6	hydrolases	transferases
+P28271	lyases	lyases
+P50416	transferases	transferases
+P50226	transferases	transferases
+Q04756	hydrolases	hydrolases
+Q9BQ65	lyases	hydrolases
+Q9LIR4	lyases	lyases
+O02655	lyases	hydrolases
+O15488	transferases	hydrolases
+O43464	hydrolases	hydrolases
+Q01064	hydrolases	hydrolases
+P61823	lyases	lyases
+O14933	transferases	lyases
+Q01974	transferases	transferases
+Q8IY81	transferases	hydrolases
+P07451	lyases	lyases
+Q9H0P0	hydrolases	hydrolases
+Q9Y2M0	hydrolases	transferases
+Q96MV8	transferases	transferases
+Q8WU03	transferases	transferases
+O34714	lyases	hydrolases
+Q9Y496	hydrolases	transferases
+Q9H4Q3	transferases	transferases
+Q8TD26	hydrolases	hydrolases
+Q8TBK2	transferases	transferases
+O60235	hydrolases	transferases
+O94808	transferases	lyases
+O95237	transferases	hydrolases
+Q16584	transferases	hydrolases
+P51531	hydrolases	transferases
+P36776	hydrolases	lyases
+Q86SQ9	transferases	transferases
+P54855	transferases	transferases
+O00757	hydrolases	lyases
+P16622	lyases	transferases
+Q8IY37	hydrolases	transferases
+Q7L8S5	hydrolases	transferases
+Q9UKJ8	hydrolases	hydrolases
+P61106	hydrolases	hydrolases
+P53615	lyases	hydrolases
+Q86WA6	hydrolases	lyases
+P20132	lyases	lyases
+O00746	transferases	hydrolases
+P15374	hydrolases	hydrolases
+Q96PZ2	hydrolases	transferases
+Q96CA5	transferases	hydrolases
+Q68D06	hydrolases	transferases
+P51817	transferases	hydrolases
+Q8NEK8	transferases	transferases
+Q02742	transferases	transferases
+Q9UMQ6	hydrolases	hydrolases
+Q96T53	transferases	transferases
+O60882	hydrolases	hydrolases
+Q6ZNC8	transferases	transferases
+F4KGQ0	lyases	lyases
+Q96CD2	lyases	hydrolases
+P66899	lyases	lyases
+P33402	lyases	transferases
+Q8IW45	lyases	hydrolases
+P21127	transferases	transferases
+Q86SR1	transferases	hydrolases
+P0A6Q6	lyases	lyases
+Q9H6B9	hydrolases	transferases
+Q13177	transferases	transferases
+P60763	hydrolases	hydrolases
+P27037	transferases	lyases
+Q8NFM4	lyases	lyases
+Q8NHH9	hydrolases	hydrolases
+Q9SAK2	lyases	hydrolases
+P00480	transferases	transferases
+O14595	hydrolases	hydrolases
+P22303	hydrolases	hydrolases
+Q9NRR4	hydrolases	transferases
+P57735	hydrolases	lyases
+Q8WTR2	hydrolases	hydrolases
+Q9NR21	transferases	transferases
+P30566	lyases	transferases
+Q9NR09	transferases	hydrolases
+O00329	transferases	transferases
+P00937	lyases	transferases
+Q9UQ49	hydrolases	transferases
+Q9BRR3	transferases	transferases
+P41052	lyases	hydrolases
+Q6UWE0	transferases	transferases
+O14939	hydrolases	hydrolases
+Q9LF98	lyases	lyases
+P17707	lyases	hydrolases
+Q8TDX5	lyases	lyases
+Q5VXI9	hydrolases	hydrolases

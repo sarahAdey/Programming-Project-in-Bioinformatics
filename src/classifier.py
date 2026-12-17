@@ -62,16 +62,16 @@ def load_data(input_file):
 
     df = pd.read_csv(file, sep="\t")
 
-    required_columns = {"Sequence", "target_class"}
+    required_columns = {"Entry", "Sequence", "target_class"}
 
     if not required_columns.issubset(df.columns):
-        raise ValueError("Dataset must contain Sequence and target_class columns.")
+        raise ValueError("Dataset must contain Entry, Sequence and target_class columns.")
 
     if df.empty:
         raise ValueError("The dataset is empty.")
 
-    if df[["Sequence", "target_class"]].isnull().any().any():
-        raise ValueError("Dataset contains missing sequences or class labels.")
+    if df[["Entry", "Sequence", "target_class"]].isnull().any().any():
+        raise ValueError("Dataset contains missing protein IDs, sequences or class labels.")
 
     if df["target_class"].nunique() < 2:
         raise ValueError("At least two protein classes are required.")
@@ -142,26 +142,29 @@ def evaluate_model(model, x_test, y_test):
 
     return y_pred, accuracy, report, matrix
 
-def save_summary(output_dir, accuracy, report, matrix):
+def save_summary(output_dir, accuracy, report, matrix, n_train, n_test):
     """Save model evaluation results to a text file"""
 
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     with open(out_dir / "summary.txt", "w", encoding="utf-8") as f:
+        f.write(f"Training proteins: {n_train}\n")
+        f.write(f"Testing proteins: {n_test}\n\n")
         f.write(f"Accuracy: {accuracy:.4f}\n\n")
-        f.write("Classification report: \n")
+        f.write("Classification report:\n")
         f.write(report)
-        f.write("\nConfusion matrix: \n")
+        f.write("\nConfusion matrix:\n")
         f.write(str(matrix))
 
-def save_predictions(output_dir, y_test, y_pred):
+def save_predictions(output_dir, y_test, y_pred, df):
     """Save actual and predicted protein classes"""
 
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     predictions = pd.DataFrame({
+        "Entry": df.loc[y_test.index, "Entry"],
         "actual_class": y_test,
         "predicted_class": y_pred
     })
@@ -209,9 +212,11 @@ def main():
         y_pred, accuracy, report, matrix= evaluate_model(
             model, x_test, y_test)
 
-        save_summary(args.output_dir, accuracy, report, matrix)
+        save_summary(args.output_dir, accuracy, report, matrix,
+                     len(x_train), len(x_test)
+                     )
 
-        save_predictions(args.output_dir, y_test, y_pred)
+        save_predictions(args.output_dir, y_test, y_pred, df)
 
         save_feature_importance(args.output_dir, model, x)
 
